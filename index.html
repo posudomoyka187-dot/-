@@ -2,22 +2,42 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>CPU Load</title>
+    <title>Max CPU Load</title>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
-    <h3>Нагрузка на процессор...</h3>
-    <div id="out" style="font-size: 40px; font-weight: bold; color: red;">0</div>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px; background: black; color: red;">
+    <h3>ТЕЛЕФОН ЗАВИС...</h3>
+    <div id="out" style="font-size: 24px; font-weight: bold; color: white;">Запуск потоков...</div>
     <script>
-        let count = 0;
-        function burn() {
-            // Бесконечный цикл математических операций (нагружает процессор на 100%)
-            for(let i = 0; i < 5000000; i++) { 
-                count += Math.sqrt(i); 
+        // Код, который будет выполняться в фоновых потоках
+        const workerCode = `
+            let count = 0;
+            function burn() {
+                for(let i=0; i<10000000; i++) { count += Math.sqrt(i); }
+                setTimeout(burn, 0);
             }
-            document.getElementById('out').textContent = ++count;
-            setTimeout(burn, 0); // Запускаем снова и снова
+            burn();
+        `;
+        
+        // Создаем Blob с кодом воркера
+        const blob = new Blob([workerCode], { type: 'application/javascript' });
+        const workerUrl = URL.createObjectURL(blob);
+
+        // Узнаем количество ядер и запускаем потоки (плюс 2 для запаса)
+        let numWorkers = navigator.hardwareConcurrency || 4; 
+        numWorkers += 2; 
+
+        for (let i = 0; i < numWorkers; i++) {
+            new Worker(workerUrl);
         }
-        burn();
+
+        // Дополнительно вешаем главный поток браузера
+        let mainCount = 0;
+        function blockMainThread() {
+            for(let i=0; i<10000000; i++) { mainCount += Math.sqrt(i); }
+            document.getElementById('out').textContent = 'Потоков: ' + numWorkers + ' | Счет: ' + mainCount;
+            requestAnimationFrame(blockMainThread);
+        }
+        blockMainThread();
     </script>
 </body>
 </html>
