@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>RAM</title></head>
+<body style="font-family:sans-serif;text-align:center;padding-top:40px">
+<h3>Загрузка ОЗУ...</h3><div id="out" style="font-size:32px">0 МБ</div>
+<script>const a=[];let n=0;setInterval(()=>{a.push(new Array(1e6).fill(Math.random()));document.getElementById('out').textContent=(++n)+' МБ';},50);</script>
+</body></html>
