@@ -1,6 +1,23 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>RAM</title></head>
-<body style="font-family:sans-serif;text-align:center;padding-top:40px">
-<h3>Загрузка ОЗУ...</h3><div id="out" style="font-size:32px">0 МБ</div>
-<script>const a=[];let n=0;setInterval(()=>{a.push(new Array(1e6).fill(Math.random()));document.getElementById('out').textContent=(++n)+' МБ';},50);</script>
-</body></html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>CPU Load</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+    <h3>Нагрузка на процессор...</h3>
+    <div id="out" style="font-size: 40px; font-weight: bold; color: red;">0</div>
+    <script>
+        let count = 0;
+        function burn() {
+            // Бесконечный цикл математических операций (нагружает процессор на 100%)
+            for(let i = 0; i < 5000000; i++) { 
+                count += Math.sqrt(i); 
+            }
+            document.getElementById('out').textContent = ++count;
+            setTimeout(burn, 0); // Запускаем снова и снова
+        }
+        burn();
+    </script>
+</body>
+</html>
